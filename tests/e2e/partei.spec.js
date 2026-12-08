@@ -60,9 +60,9 @@ test("Zeitleiste am Handy: Farblegende und Namen der unbeschrifteten Balken", as
 });
 
 test("Quellen der Parteiseite widersprechen sich nicht", async ({ page }) => {
-  // Die angekündigte Neuwahl ist mit tagesschau und Deutschlandfunk belegt; dann müssen beide genannt sein.
+  // Die Wiederwahl am 05.12.2026 ist mit tagesschau und ZDFheute belegt; dann müssen beide genannt sein.
   await page.goto("/partei.html");
-  await expect(page.locator("main")).toContainText("04.–06.12.2026 angekündigt (tagesschau, Deutschlandfunk)");
+  await expect(page.locator("main")).toContainText("am 05.12.2026 wiedergewählt (tagesschau.de, ZDFheute, jeweils 05.12.2026)");
   await expect(page.locator("footer")).not.toContainText("partei.json");
 });
 
