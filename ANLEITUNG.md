@@ -51,6 +51,7 @@ Jeder Eintrag in `data.json["ebenen"]` beschreibt eine Wahl:
   *Warum nötig:* dawum weist für eine Ebene keinen Wahltrend mehr aus, sobald dort länger keine Umfragen erscheinen. Die Routine findet dann keinen Wert und überspringt die Ebene – ohne Alterung bliebe der letzte Wert dauerhaft als große Zahl stehen. Genau das war bei NRW passiert: Leitzahl 6,2 % vom 26.08.2026, während die Einzelumfragen bei 4,0 % lagen.
 - `wahlergebnis`: `null`, solange die Wahl nicht stattgefunden hat. Sobald ein amtliches Ergebnis feststeht, `{"wert": <Prozent>, "datum": "YYYY-MM-DD"}` eintragen – maßgeblich ist der **Zweitstimmen**-Anteil. Die Seite zeigt es dann als zusätzlichen, schraffierten Balken oberhalb der Umfragen (der Altersfilter gilt nur für Einzelumfragen, nicht für `wahlergebnis`).
 - `vorwahl`: Ergebnis der **letzten** Wahl derselben Ebene, `{"wert": <Prozent>, "jahr": JJJJ, "quelle": {"name": "...", "url": "https://..."}}`. Wie in den Monitoren für SPD und CDU/CSU vergleicht die Seite jede Leitzahl mit diesem Wert (gestrichelte Marke auf jedem Balken, Satz „x Punkte unter/über der Wahl JJJJ“, in der Tabelle „Zur Vorwahl“). `null` = kein Vergleich, die Seite sagt dann „ohne Vergleich“. **Nach einer Wahl:** bei der nächsten Wahl desselben Landes `vorwahl` auf das gerade eingetragene `wahlergebnis` setzen.
+- `vorwahl.quelle`: amtliche Fundstelle des endgültigen Ergebnisses (Landeswahlleitung oder Statistisches Landesamt), nicht wahlrecht.de. Seit 22.12.2026 so für alle Altwahlen eingetragen und gegen die amtlichen Werte geprüft.
 - `wahlergebnis.quelle`: `{"name": "...", "url": "https://..."}` – die amtliche Fundstelle (Landeswahlleitung oder Statistisches Landesamt). Die Tabelle „Gelaufene Wahlen" verlinkt sie unter dem Landesnamen; ohne `https://`-Adresse bleibt der Link weg.
 - `wahlergebnis.vorlaeufig`: optional, nur `true` setzen, solange erst das **vorläufige** amtliche Endergebnis vorliegt und der Landeswahlausschuss das endgültige noch nicht festgestellt hat. Die Routine prüft solche Ebenen weiter und entfernt das Feld, sobald sie den endgültigen Wert eingetragen hat. Fehlt das Feld, gilt das Ergebnis als endgültig und wird nicht mehr geprüft.
 - `verlauf_tage`: optional. Ist das Feld gesetzt, holt `update.py` für diese Ebene die Zeitreihe der letzten N Tage aus der **vollständigen** dawum-Datenbank und legt sie unter `verlauf` ab; die Seite zeichnet daraus das Zeitverlauf-Diagramm. Aktuell nur beim Bund (90 Tage). Weglassen = kein Diagramm und kein zusätzlicher Abruf.
@@ -83,7 +84,7 @@ dawum führt Bündnis 90/Die Grünen in allen Parlamenten als „Grüne“. `PAR
 
 ## Saarland 2022
 
-Die Grünen erreichten 2022 im Saarland 4,995 % und scheiterten an der 5-%-Hürde (wahlrecht.de). `vorwahl.wert` ist deshalb mit drei Nachkommastellen eingetragen; die Seite rundet auf eine Stelle und zeigt „5,0 %“. Der Quellenname weist auf das Scheitern hin.
+Die Grünen erreichten 2022 im Saarland 4,995 % und scheiterten an der 5-%-Hürde (Statistisches Amt Saarland, Endgültige Ergebnisse: 22.598 von 452.411 gültigen Stimmen). `vorwahl.wert` ist deshalb mit drei Nachkommastellen eingetragen; die Seite rundet auf eine Stelle und zeigt „5,0 %“. Der Quellenname weist auf das Scheitern hin.
 
 ## Parteiseite (`partei.html` / `partei.json`)
 
